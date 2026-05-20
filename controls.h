@@ -33,7 +33,7 @@
 #define MAXCONTEXTS	16	/* nombre maxi de contexts                */
 #define MAXSCREENWIDTH  160	/* largeur maxi en caracteres             */
 #define MAXSCREENHEIGHT 80	/* hauteur maxi                           */
-#define MAXNBCONTROLS   1024	/* nombre max de controls		  */
+#define MAXNBCONTROLS   484	/* nombre max de controls         */
 
 #define MAXMETAMEMBER	64	/* nombre maxi de metahandlers            */
 
@@ -163,11 +163,6 @@ int     createcontexts (int x, int y, int lx, int ly, int col, char *name, Tacti
 
 		/* creer un contexts de ss fenetre */
 void    actionnecontexts (int h, Tactionne actionne);
-
-// ajoutes pour permettre le control des meta en midi ....
-extern int     focus;
-int     keydirectcontrols (int h, int val);
-void    actionnedirectjmeta (int m, int val);
 
 // int registertocontexts (int ctx, int ctl);                   /* ajouter un controls au
 // contexts */

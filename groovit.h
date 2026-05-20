@@ -137,11 +137,10 @@ char   *match_sound[] =
 {".wav", ".WAV", NULL},	       /* de type groovit                              */
        *match_grov[] =
 {".grov", ".grav", NULL},      /* main menu                                    */
-       *gname = "gr" "oo" "vit",
-       *instancename;
+       *gname = "gr" "oo" "vit";
 
 #else
-extern char *match_sound[], *match_wav[], *match_grov[], *fmenmain[], *gname, *instancename;
+extern char *match_sound[], *match_wav[], *match_grov[], *fmenmain[], *gname;
 
 #endif
 
