@@ -64,15 +64,14 @@
      TARDIR = $(HOME)/tar
     DICTDIR = $(HOME)
          CC = `./.cc`
-    VERSION = '1.5'
-#    VERSION = `rlog -r RCS/$(FINAL).c,v | grep "revision " | cut -d' ' -f2 | cut -f1`
+    VERSION = `rlog -r RCS/$(FINAL).c,v | grep "revision " | cut -d' ' -f2 | cut -f1`
 #    PSEUDO =
-#    PSEUDO = "áéáà-ìú"
-     PSEUDO = walden
+#    PSEUDO = "ï¿½ï¿½ï¿½ï¿½-ï¿½ï¿½"
+     PSEUDO = telaviv
      CC_OBJ = -c
 #  CC_STAMP = -DCCUNAMED="\"`uname -n` `uname -s` `uname -r`\"" -DCCCONFEDBY="\"`whoami` `date "+%d-%m-%Y %H:%M"`\""
    CC_STAMP = -DCCUNAMED="\"`./.inu`\"" -DCCCONFEDBY="\"`./.woa`\""
- CC_OPTIONS = -g -Winline -Wall -O3
+ CC_OPTIONS = -g -Winline -Wall -O3 -fcommon
 
 ## CC_DEBUG = -g -DFAKEDSP
 ##   CC_DEBUG =  -DFAKEDSP
@@ -92,10 +91,8 @@
 #     CTAGS = ccproc -t
       SHELL = /bin/sh
 
-default: $(FINAL)
-
-# .h.c:
-# 	ls $@ | grep $@ > /dev/null 2> /dev/null || co $@
+.h.c:
+	ls $@ | grep $@ > /dev/null 2> /dev/null || co $@
 
 .c.o:	
 	@echo
@@ -111,10 +108,6 @@ test: all
 	@echo -e "\033[44m-------------end of compilation-------------------------------------------------\033[m"
 	@echo
 	./$(FINAL) -fixedpos 40+40 test.grov && echo fini || ./$(FINAL) -fixedpos 40+40 test.grov -fakedsp
-
-vimtest: all
-	# xterm +lc +u8 -fn 10x20 -bg black -fg white -geometry 80x25+40+40 -e ./groovit -noX
-	./$(FINAL) -fixedpos 40+40 -jack | tr ':' '='
 
 $(FINAL): $(OBJ) additlib $(OBJBIS)
 	@echo
